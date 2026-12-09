@@ -12,12 +12,18 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.ucp2pam_0021.view.DetailScreen
+import com.example.ucp2pam_0021.view.EditScreen
 import com.example.ucp2pam_0021.view.EntryScreen
 import com.example.ucp2pam_0021.view.HomeScreen
 import com.example.ucp2pam_0021.view.LoginScreen
+import com.example.ucp2pam_0021.view.route.DestinasiDetail
+import com.example.ucp2pam_0021.view.route.DestinasiEdit
 import com.example.ucp2pam_0021.view.route.DestinasiEntry
 import com.example.ucp2pam_0021.view.route.DestinasiHome
 import com.example.ucp2pam_0021.view.route.DestinasiLogin
@@ -66,11 +72,27 @@ fun TernakApp(
             composable(DestinasiHome.route) {
                 HomeScreen(
                     navigateToEntry = { navController.navigate(DestinasiEntry.route) },
-                    onLogout = sessionViewModel::logout
+                    onLogout = sessionViewModel::logout,
+                    onItemClick = { id -> navController.navigate(DestinasiDetail.createRoute(id)) }
                 )
             }
             composable(DestinasiEntry.route) {
                 EntryScreen(navigateBack = { navController.popBackStack() })
+            }
+            composable(
+                route = DestinasiDetail.routeWithArgs,
+                arguments = listOf(navArgument(DestinasiDetail.ID_ARG) { type = NavType.IntType })
+            ) {
+                DetailScreen(
+                    navigateBack = { navController.popBackStack() },
+                    navigateToEdit = { id -> navController.navigate(DestinasiEdit.createRoute(id)) }
+                )
+            }
+            composable(
+                route = DestinasiEdit.routeWithArgs,
+                arguments = listOf(navArgument(DestinasiEdit.ID_ARG) { type = NavType.IntType })
+            ) {
+                EditScreen(navigateBack = { navController.popBackStack() })
             }
         }
     }

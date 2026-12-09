@@ -19,3 +19,19 @@ object DestinasiEntry : DestinasiNavigasi {
     override val route = "entry"
     override val title = "Tambah Hewan"
 }
+
+object DestinasiDetail : DestinasiNavigasi {
+    override val route = "detail"
+    override val title = "Detail Hewan"
+    const val ID_ARG = "id"
+    val routeWithArgs = "$route/{$ID_ARG}"
+    fun createRoute(id: Int) = "$route/$id"
+}
+
+object DestinasiEdit : DestinasiNavigasi {
+    override val route = "edit"
+    override val title = "Ubah Hewan"
+    const val ID_ARG = "id"
+    val routeWithArgs = "$route/{$ID_ARG}"
+    fun createRoute(id: Int) = "$route/$id"
+}
