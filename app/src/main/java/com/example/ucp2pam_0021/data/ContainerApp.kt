@@ -14,6 +14,7 @@ import java.util.concurrent.TimeUnit
 interface ContainerApp {
     val tokenManager: TokenManager
     val apiService: ApiService
+    val ternakRepository: TernakRepository
 }
 
 class ContainerDataApp(private val context: Context) : ContainerApp {
@@ -38,5 +39,9 @@ class ContainerDataApp(private val context: Context) : ContainerApp {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(ApiService::class.java)
+    }
+
+    override val ternakRepository: TernakRepository by lazy {
+        NetworkTernakRepository(apiService, tokenManager)
     }
 }

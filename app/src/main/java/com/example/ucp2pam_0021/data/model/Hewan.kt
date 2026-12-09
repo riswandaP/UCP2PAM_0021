@@ -1,4 +1,4 @@
-package com.example.ucp2pam.data.model
+package com.example.ucp2pam_0021.data.model
 
 import com.google.gson.annotations.SerializedName
 
