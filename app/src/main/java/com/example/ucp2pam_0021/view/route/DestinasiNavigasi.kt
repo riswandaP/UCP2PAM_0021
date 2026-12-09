@@ -14,3 +14,8 @@ object DestinasiHome : DestinasiNavigasi {
     override val route = "home"
     override val title = "Daftar Hewan"
 }
+
+object DestinasiEntry : DestinasiNavigasi {
+    override val route = "entry"
+    override val title = "Tambah Hewan"
+}
