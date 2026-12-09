@@ -1,0 +1,69 @@
+const { db } = require('../models');
+
+const FIELDS = ['nama', 'jenis', 'tanggal_lahir', 'harga', 'status'];
+
+/** Hanya field yang diizinkan yang diteruskan ke database (cegah mass assignment, mis. id). */
+const pick = (payload = {}) =>
+  Object.fromEntries(FIELDS.filter((k) => payload[k] !== undefined).map((k) => [k, payload[k]]));
+
+class HewanService {
+  static async create(payload) {
+    const t = await db.sequelize.transaction();
+    try {
+      const hewan = await db.Hewan.create(pick(payload), { transaction: t });
+      
+      await t.commit();
+      return hewan;
+    } catch (error) {
+      await t.rollback();
+      throw error;
+    }
+  }
+
+  static async getAll() {
+    return await db.Hewan.findAll({
+      order: [['createdAt', 'DESC']]
+    });
+  }
+
+  static async getById(id, transaction = null) {
+    const hewan = await db.Hewan.findByPk(id, { transaction });
+    if (!hewan) {
+      const err = new Error('Hewan tidak ditemukan');
+      err.statusCode = 404;
+      throw err;
+    }
+    return hewan;
+  }
+
+  static async update(id, payload) {
+    const t = await db.sequelize.transaction();
+    try {
+      const hewan = await this.getById(id, t); 
+      
+      const updatedHewan = await hewan.update(pick(payload), { transaction: t });
+      
+      await t.commit();
+      return updatedHewan;
+    } catch (error) {
+      await t.rollback();
+      throw error;
+    }
+  }
+
+  static async delete(id) {
+    const t = await db.sequelize.transaction();
+    try {
+      const hewan = await this.getById(id, t);
+      await hewan.destroy({ transaction: t });
+      
+      await t.commit();
+      return { message: 'Data hewan berhasil dihapus' };
+    } catch (error) {
+      await t.rollback();
+      throw error;
+    }
+  }
+}
+
+module.exports = HewanService;
