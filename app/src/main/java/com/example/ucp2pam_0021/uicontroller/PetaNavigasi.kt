@@ -15,8 +15,10 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.ucp2pam_0021.view.EntryScreen
 import com.example.ucp2pam_0021.view.HomeScreen
 import com.example.ucp2pam_0021.view.LoginScreen
+import com.example.ucp2pam_0021.view.route.DestinasiEntry
 import com.example.ucp2pam_0021.view.route.DestinasiHome
 import com.example.ucp2pam_0021.view.route.DestinasiLogin
 import com.example.ucp2pam_0021.viewmodel.SessionViewModel
@@ -62,7 +64,13 @@ fun TernakApp(
                 LoginScreen()
             }
             composable(DestinasiHome.route) {
-                HomeScreen(onLogout = sessionViewModel::logout)
+                HomeScreen(
+                    navigateToEntry = { navController.navigate(DestinasiEntry.route) },
+                    onLogout = sessionViewModel::logout
+                )
+            }
+            composable(DestinasiEntry.route) {
+                EntryScreen(navigateBack = { navController.popBackStack() })
             }
         }
     }
